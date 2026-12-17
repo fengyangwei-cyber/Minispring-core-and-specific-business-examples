@@ -1,5 +1,9 @@
 package edu.whu.minispring.internal;
 
+import edu.whu.minispring.aop.LoggingInterceptor;
+import edu.whu.minispring.aop.MethodInterceptor;
+import edu.whu.minispring.aop.ProxyFactory;
+import edu.whu.minispring.aop.TimingInterceptor;
 import edu.whu.minispring.exception.AmbiguousBeanException;
 import edu.whu.minispring.exception.BeanTypeMismatchException;
 import edu.whu.minispring.exception.CircularDependencyException;
@@ -23,6 +27,8 @@ public class DefaultBeanFactory implements BeanFactory, AutoCloseable {
     private final BeanDefinitionRegistry registry;
     private final ConstructorResolver constructorResolver;
     private final LifecycleManager lifecycleManager;
+    private final ProxyFactory proxyFactory;
+    private final List<MethodInterceptor> interceptors;
     private final Map<ScopeType, Scope> scopes;
     private final Deque<String> creationStack = new ArrayDeque<>();
 
@@ -34,6 +40,8 @@ public class DefaultBeanFactory implements BeanFactory, AutoCloseable {
         this.registry = Objects.requireNonNull(registry, "registry must not be null");
         this.constructorResolver = new ConstructorResolver();
         this.lifecycleManager = Objects.requireNonNull(lifecycleManager, "lifecycleManager must not be null");
+        this.proxyFactory = new ProxyFactory();
+        this.interceptors = List.of(new LoggingInterceptor(), new TimingInterceptor());
         this.scopes = createScopes();
     }
 
@@ -87,13 +95,25 @@ public class DefaultBeanFactory implements BeanFactory, AutoCloseable {
         try {
             Object target = constructorResolver.instantiate(definition, this);
             lifecycleManager.initialize(target);
+            Object external = createExternalObject(definition, target);
             if (definition.scope() == ScopeType.SINGLETON) {
                 lifecycleManager.recordInitialized(definition.name(), target);
             }
-            return target;
+            return external;
         } finally {
             creationStack.removeLast();
         }
+    }
+
+    private Object createExternalObject(BeanDefinition definition, Object target) {
+        if (!proxyFactory.requiresProxy(definition.type())) {
+            return target;
+        }
+        return proxyFactory.createProxy(
+                definition.name(),
+                target,
+                target.getClass().getInterfaces(),
+                interceptors);
     }
 
     /**

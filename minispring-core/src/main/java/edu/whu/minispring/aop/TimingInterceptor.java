@@ -5,6 +5,16 @@ public final class TimingInterceptor implements MethodInterceptor {
 
     @Override
     public Object invoke(MethodInvocation invocation) throws Throwable {
-        throw new UnsupportedOperationException("TODO: TimingInterceptor is not implemented yet");
+        String method = invocation.getTarget().getClass().getSimpleName()
+                + "." + invocation.getMethod().getName();
+        long start = System.nanoTime();
+        System.out.println("timer-start: " + method);
+        try {
+            return invocation.proceed();
+        } finally {
+            // 异常路径同样要记录 timer-end，并先于外层的 log-exit 输出
+            long elapsed = System.nanoTime() - start;
+            System.out.println("timer-end: " + method + " (" + elapsed + " ns)");
+        }
     }
 }

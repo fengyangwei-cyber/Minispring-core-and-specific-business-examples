@@ -6,9 +6,10 @@
 
 - 成员 A 的容器基础已合入：显式注册、名称/类型查找、NEW/RUNNING/CLOSED 状态机、重复注册/歧义/关闭后获取等异常，以及唯一计数装饰器的装配。
 - 成员 B 的依赖注入与生命周期已合入：唯一 public 构造器、按类型和 `@Qualifier` 注入、singleton/prototype、完整循环路径、`@Init`/`@Destroy`、逆序关闭和失败恢复。
-- 当前 `integration/core-di` 共运行 52 个 JUnit 用例，覆盖 A 的 T01/T05/T07/E01/E04、B 的创建/作用域/生命周期测试，以及 A+B 经 `MiniApplicationContext` 的公共入口联调测试。
-- 成员 C 的完整 AOP 分支尚未出现在远端；`ProxyFactory`、`LoggingInterceptor`、`TimingInterceptor` 与调用链仍是占位。当前只有 A 为装配 Context 提供的最小访问统计装饰器，因此 T09—T13/E05 和依赖代理的业务集成尚不能宣称完成。
-- 成员 D、E 的业务实现也未合入当前联调分支，T14—T18 不属于本轮 A+B 已验收范围。
+- 成员 C 的 AOP 与访问统计已合入：`ProxyFactory` 使用 JDK 接口代理，日志与计时拦截器组成固定责任链，每次调用新建上下文，异常保留原对象并执行 `finally` 轨迹，统计装饰器只计最外层获取。
+- 联调时补齐了 `DefaultBeanFactory` 的代理接线：目标完成构造、注入与 `@Init` 后自动生成代理；singleton 缓存最终代理、记录原始目标供关闭时销毁，prototype 每次创建新目标和代理。
+- 当前分支共运行 62 个 JUnit 用例，覆盖 A/B 的框架测试、C 的 T12、A+B+C 公共入口联调，以及代理正常/异常轨迹、作用域、类型限制、销毁和统计边界。
+- 成员 D、E 的业务分支尚未合入；T14—T18 的完整业务联调不属于当前核心分支已验收范围。
 
 ## 模块
 
