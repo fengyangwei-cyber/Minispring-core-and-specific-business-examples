@@ -27,9 +27,13 @@ public class DefaultBeanFactory implements BeanFactory, AutoCloseable {
     private final Deque<String> creationStack = new ArrayDeque<>();
 
     public DefaultBeanFactory(BeanDefinitionRegistry registry) {
+        this(registry, new LifecycleManager());
+    }
+
+    public DefaultBeanFactory(BeanDefinitionRegistry registry, LifecycleManager lifecycleManager) {
         this.registry = Objects.requireNonNull(registry, "registry must not be null");
         this.constructorResolver = new ConstructorResolver();
-        this.lifecycleManager = new LifecycleManager();
+        this.lifecycleManager = Objects.requireNonNull(lifecycleManager, "lifecycleManager must not be null");
         this.scopes = createScopes();
     }
 
