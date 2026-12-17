@@ -1,15 +1,24 @@
 package edu.whu.minispring.library;
 
-/** In-memory book repository skeleton. */
+import java.util.HashMap;
+import java.util.Map;
+
+/** In-memory book repository. */
 public final class InMemoryBookRepository implements BookRepository {
+
+    private final Map<String, Book> books = new HashMap<>();
 
     @Override
     public void save(Book book) {
-        throw new UnsupportedOperationException("TODO: InMemoryBookRepository.save is not implemented yet");
+        books.put(book.id(), book);
     }
 
     @Override
     public Book requireById(String bookId) {
-        throw new UnsupportedOperationException("TODO: InMemoryBookRepository.requireById is not implemented yet");
+        Book book = books.get(bookId);
+        if (book == null) {
+            throw new IllegalArgumentException("book not found: " + bookId);
+        }
+        return book;
     }
 }

@@ -10,11 +10,11 @@ public final class MaintenanceState implements BookState {
 
     @Override
     public void borrow(Book book) {
-        throw new UnsupportedOperationException("TODO: MaintenanceState.borrow is not implemented yet");
+        throw new BorrowRejectedException(book.id(), BookStatus.MAINTENANCE, "book is under maintenance");
     }
 
     @Override
     public void returnBook(Book book) {
-        throw new UnsupportedOperationException("TODO: MaintenanceState.returnBook is not implemented yet");
+        throw new BorrowRejectedException(book.id(), BookStatus.MAINTENANCE, "book is under maintenance");
     }
 }

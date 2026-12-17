@@ -9,6 +9,9 @@ package edu.whu.minispring.library;
 public final class LegacySmsClient {
 
     private final boolean nextResult;
+    private int pushCount;
+    private String lastPhone;
+    private String lastText;
 
     public LegacySmsClient() {
         this(true);
@@ -19,10 +22,25 @@ public final class LegacySmsClient {
     }
 
     public boolean pushText(String phone, String text) {
-        throw new UnsupportedOperationException("TODO: LegacySmsClient.pushText is not implemented yet");
+        pushCount++;
+        lastPhone = phone;
+        lastText = text;
+        return nextResult;
     }
 
     boolean configuredResult() {
         return nextResult;
+    }
+
+    int pushCount() {
+        return pushCount;
+    }
+
+    String lastPhone() {
+        return lastPhone;
+    }
+
+    String lastText() {
+        return lastText;
     }
 }

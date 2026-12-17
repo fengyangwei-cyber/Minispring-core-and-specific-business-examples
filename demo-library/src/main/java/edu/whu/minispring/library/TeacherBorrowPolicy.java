@@ -1,6 +1,6 @@
 package edu.whu.minispring.library;
 
-/** Teacher borrowing policy skeleton. The 30-day rule is implemented in phase four. */
+/** Teacher borrowing policy: 30 days. */
 public final class TeacherBorrowPolicy implements BorrowPolicy {
 
     @Override
@@ -10,6 +10,6 @@ public final class TeacherBorrowPolicy implements BorrowPolicy {
 
     @Override
     public int loanDays() {
-        throw new UnsupportedOperationException("TODO: TeacherBorrowPolicy.loanDays is not implemented yet");
+        return 30;
     }
 }

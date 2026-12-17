@@ -16,7 +16,13 @@ public final class BorrowPolicyRouter {
     }
 
     public BorrowPolicy select(BorrowerType borrowerType) {
-        throw new UnsupportedOperationException("TODO: BorrowPolicyRouter.select is not implemented yet");
+        if (borrowerType == BorrowerType.STUDENT) {
+            return studentPolicy;
+        }
+        if (borrowerType == BorrowerType.TEACHER) {
+            return teacherPolicy;
+        }
+        throw new IllegalArgumentException("unknown borrower type: " + borrowerType);
     }
 
     protected BorrowPolicy studentPolicy() {

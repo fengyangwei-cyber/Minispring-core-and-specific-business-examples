@@ -5,9 +5,9 @@
 ## 当前状态
 
 - 已完成模块结构与公开接口骨架。
-- 容器、依赖注入、生命周期、AOP、访问统计和业务规则尚未实现。
-- 骨架中的运行方法会抛出 `UnsupportedOperationException`，避免把未实现能力误认为可用功能。
-- 本阶段没有宣称任何 T01—T18 测试通过。
+- `demo-library` 的借阅规则、三态图书、策略路由、事件监听、短信适配和两套装配配置已实现。
+- T15/T16/T17 已实现并通过；T18 集成测试已写好，但容器（A/B/C 负责）尚未实现，暂时标记为 `@Disabled`。
+- 容器、依赖注入、生命周期、AOP 和访问统计仍是骨架，调用会抛出 `UnsupportedOperationException`。
 
 ## 模块
 
@@ -29,7 +29,27 @@
 mvn clean verify
 ```
 
-当前 `verify` 只验证源码和模块依赖可以编译。阶段二至阶段四完成后再补充 T01—T18 自动化测试。
+当前能编译全部模块；`demo-library` 的 T15—T17 会真实执行，T18 在容器实现后启用。
+
+## 图书借阅演示（成员 E）
+
+运行入口是 `edu.whu.minispring.library.LibraryApplication`，参数 `email` 或 `sms` 选择通知渠道：
+
+```powershell
+mvn -q -pl demo-library -am compile
+mvn -q -pl demo-library exec:java "-Dexec.mainClass=edu.whu.minispring.library.LibraryApplication" "-Dexec.args=email"
+mvn -q -pl demo-library exec:java "-Dexec.mainClass=edu.whu.minispring.library.LibraryApplication" "-Dexec.args=sms"
+```
+
+也可以直接在 IDE 里运行 `LibraryApplication`，程序参数填 `email` 或 `sms`。
+
+业务限制说明：
+
+- 借期为固定规则：学生 14 天、教师 30 天，不做续借、逾期和罚金。
+- 图书只有 AVAILABLE / BORROWED / MAINTENANCE 三态，归还只允许 BORROWED → AVAILABLE。
+- 通知是内存模拟：邮件只记录发送内容，短信通过 `LegacySmsClient` 模拟返回布尔结果，无真实网络。
+- 切换邮件/短信只替换名为 `noticeSender` 的 Bean，监听器和工作流不变。
+- 短信返回 `false` 会抛 `NoticeDeliveryException`，已成功的借阅状态和记录不回滚。
 
 ## 依赖边界
 
