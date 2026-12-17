@@ -40,4 +40,6 @@ mvn clean verify
 
 ## 接口冻结基线
 
-公开 API、注解、异常、业务接口、Bean 名称和公共规范见：`../MiniSpring阶段一需求与设计_v1.2.docx`。
+公开 API、注解、异常、业务接口、Bean 名称和公共规范见：`documents/MiniSpring阶段一需求与设计_v1.2.docx`。
+
+五人文件级分工、测试归属和合并顺序见：[TEAM_DIVISION.md](TEAM_DIVISION.md)。

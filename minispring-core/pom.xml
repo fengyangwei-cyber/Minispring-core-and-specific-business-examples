@@ -12,4 +12,11 @@
     <artifactId>minispring-core</artifactId>
     <name>MiniSpring Core</name>
     <description>Container, dependency injection, lifecycle, AOP and metrics.</description>
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
 </project>
