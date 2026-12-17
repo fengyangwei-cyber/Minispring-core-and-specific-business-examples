@@ -3,7 +3,7 @@ package edu.whu.minispring.venue;
 import edu.whu.minispring.annotation.Monitored;
 import edu.whu.minispring.annotation.Qualifier;
 
-/** Venue workflow skeleton. Business behavior is implemented in phase four. */
+/** Venue registration workflow. */
 public class VenueService implements VenueOperations {
 
     private final VenueStore venueStore;
@@ -19,12 +19,16 @@ public class VenueService implements VenueOperations {
     @Override
     @Monitored
     public String reserve(String activityId, String room, String leader) {
-        throw new UnsupportedOperationException("TODO: VenueService.reserve is not implemented yet");
+        String record = activityId + ":" + room;
+        venueStore.save(record);
+        String receipt = "场地已登记:" + record;
+        noticeSender.send(leader, receipt);
+        return receipt;
     }
 
     @Override
     public int getRegisteredCount() {
-        throw new UnsupportedOperationException("TODO: VenueService.getRegisteredCount is not implemented yet");
+        return venueStore.count();
     }
 
     protected VenueStore venueStore() {
