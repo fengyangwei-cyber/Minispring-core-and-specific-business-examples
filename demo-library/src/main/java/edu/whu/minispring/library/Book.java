@@ -1,6 +1,6 @@
 package edu.whu.minispring.library;
 
-/** Mutable aggregate root for one book. State behavior is added in phase four. */
+/** Mutable aggregate root for one book. */
 public final class Book {
 
     private final String id;
@@ -20,6 +20,18 @@ public final class Book {
     }
 
     public void transitionTo(BookStatus nextStatus) {
-        throw new UnsupportedOperationException("TODO: Book state transition is not implemented yet");
+        this.status = nextStatus;
+    }
+
+    /** 当前状态对应的状态对象，借阅和归还都委托给它判断。 */
+    public BookState state() {
+        switch (status) {
+            case AVAILABLE:
+                return new AvailableState();
+            case BORROWED:
+                return new BorrowedState();
+            default:
+                return new MaintenanceState();
+        }
     }
 }

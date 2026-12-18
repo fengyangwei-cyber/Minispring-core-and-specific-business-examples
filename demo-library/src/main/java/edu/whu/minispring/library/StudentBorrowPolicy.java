@@ -1,6 +1,6 @@
 package edu.whu.minispring.library;
 
-/** Student borrowing policy skeleton. The 14-day rule is implemented in phase four. */
+/** Student borrowing policy: 14 days. */
 public final class StudentBorrowPolicy implements BorrowPolicy {
 
     @Override
@@ -10,6 +10,6 @@ public final class StudentBorrowPolicy implements BorrowPolicy {
 
     @Override
     public int loanDays() {
-        throw new UnsupportedOperationException("TODO: StudentBorrowPolicy.loanDays is not implemented yet");
+        return 14;
     }
 }

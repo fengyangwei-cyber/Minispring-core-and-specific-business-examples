@@ -1,13 +1,18 @@
 package edu.whu.minispring.library;
 
-/** In-memory borrow record store boundary. */
+import java.util.ArrayList;
+import java.util.List;
+
+/** In-memory borrow record store. */
 public final class BorrowRecordStore {
 
+    private final List<BorrowRecord> records = new ArrayList<>();
+
     public void add(BorrowRecord record) {
-        throw new UnsupportedOperationException("TODO: BorrowRecordStore.add is not implemented yet");
+        records.add(record);
     }
 
     public int count() {
-        throw new UnsupportedOperationException("TODO: BorrowRecordStore.count is not implemented yet");
+        return records.size();
     }
 }

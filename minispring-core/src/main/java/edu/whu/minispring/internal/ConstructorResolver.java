@@ -137,7 +137,13 @@ public final class ConstructorResolver {
             String qualifierName,
             Object candidate) {
         if (candidate == null || !requiredType.isInstance(candidate)) {
-            throw qualifierFailure(definition, index, requiredType, qualifierName, null);
+            String actualType = candidate == null ? "null" : candidate.getClass().getName();
+            throw new DependencyResolutionException(
+                    "qualifier " + qualifierName
+                            + " on parameter " + index
+                            + " of bean " + definition.name()
+                            + " does not resolve to " + requiredType.getName()
+                            + " (actual type: " + actualType + ")");
         }
         return candidate;
     }

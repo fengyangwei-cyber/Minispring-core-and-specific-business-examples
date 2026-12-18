@@ -2,7 +2,7 @@ package edu.whu.minispring.library;
 
 import edu.whu.minispring.annotation.Monitored;
 
-/** Public library service skeleton. */
+/** Public library service. */
 public final class LibraryService implements LibraryOperations {
 
     private final AbstractBorrowWorkflow borrowWorkflow;
@@ -16,12 +16,13 @@ public final class LibraryService implements LibraryOperations {
     @Override
     @Monitored
     public BorrowReceipt borrow(String borrowerId, BorrowerType borrowerType, String bookId) {
-        throw new UnsupportedOperationException("TODO: LibraryService.borrow is not implemented yet");
+        return borrowWorkflow.borrow(new BorrowRequest(borrowerId, borrowerType, bookId));
     }
 
     @Override
     public void returnBook(String bookId) {
-        throw new UnsupportedOperationException("TODO: LibraryService.returnBook is not implemented yet");
+        Book book = bookRepository.requireById(bookId);
+        book.state().returnBook(book);
     }
 
     protected AbstractBorrowWorkflow borrowWorkflow() {

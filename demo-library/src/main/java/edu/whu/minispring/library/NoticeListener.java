@@ -17,7 +17,8 @@ public final class NoticeListener implements BorrowSucceededListener {
 
     @Override
     public void onBorrowSucceeded(BorrowSucceededEvent event) {
-        throw new UnsupportedOperationException("TODO: NoticeListener.onBorrowSucceeded is not implemented yet");
+        String message = "借阅成功:" + event.bookId() + ":" + event.loanDays() + "天";
+        noticeSender.send(event.borrowerId(), message);
     }
 
     protected NoticeSender noticeSender() {

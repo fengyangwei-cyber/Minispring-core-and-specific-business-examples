@@ -10,11 +10,11 @@ public final class BorrowedState implements BookState {
 
     @Override
     public void borrow(Book book) {
-        throw new UnsupportedOperationException("TODO: BorrowedState.borrow is not implemented yet");
+        throw new BorrowRejectedException(book.id(), BookStatus.BORROWED, "book is already borrowed");
     }
 
     @Override
     public void returnBook(Book book) {
-        throw new UnsupportedOperationException("TODO: BorrowedState.returnBook is not implemented yet");
+        book.transitionTo(BookStatus.AVAILABLE);
     }
 }

@@ -21,26 +21,30 @@ public final class LibraryBorrowWorkflow extends AbstractBorrowWorkflow {
 
     @Override
     protected BorrowPolicy selectPolicy(BorrowRequest request) {
-        throw new UnsupportedOperationException("TODO: LibraryBorrowWorkflow.selectPolicy is not implemented yet");
+        return policyRouter.select(request.borrowerType());
     }
 
     @Override
     protected Book loadBook(BorrowRequest request) {
-        throw new UnsupportedOperationException("TODO: LibraryBorrowWorkflow.loadBook is not implemented yet");
+        return bookRepository.requireById(request.bookId());
     }
 
     @Override
     protected void borrowBook(Book book) {
-        throw new UnsupportedOperationException("TODO: LibraryBorrowWorkflow.borrowBook is not implemented yet");
+        book.state().borrow(book);
     }
 
     @Override
     protected BorrowRecord createRecord(BorrowRequest request, int loanDays) {
-        throw new UnsupportedOperationException("TODO: LibraryBorrowWorkflow.createRecord is not implemented yet");
+        BorrowRecord record = new BorrowRecord(
+                request.borrowerId(), request.borrowerType(), request.bookId(), loanDays);
+        recordStore.add(record);
+        return record;
     }
 
     @Override
     protected void publishSuccess(BorrowRecord record) {
-        throw new UnsupportedOperationException("TODO: LibraryBorrowWorkflow.publishSuccess is not implemented yet");
+        eventPublisher.publish(new BorrowSucceededEvent(
+                record.borrowerId(), record.borrowerType(), record.bookId(), record.loanDays()));
     }
 }

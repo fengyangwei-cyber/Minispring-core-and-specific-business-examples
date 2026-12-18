@@ -11,6 +11,9 @@ public final class SmsNoticeAdapter implements NoticeSender {
 
     @Override
     public void send(String recipient, String message) {
-        throw new UnsupportedOperationException("TODO: SmsNoticeAdapter.send is not implemented yet");
+        boolean ok = client.pushText(recipient, message);
+        if (!ok) {
+            throw new NoticeDeliveryException(recipient, message);
+        }
     }
 }
