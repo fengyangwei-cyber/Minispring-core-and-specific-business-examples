@@ -1,6 +1,7 @@
-package edu.whu.minispring.library;
+package edu.whu.minispring.tests;
 
 import edu.whu.minispring.context.MiniApplicationContext;
+import edu.whu.minispring.library.*;
 import edu.whu.minispring.scope.ScopeType;
 import org.junit.jupiter.api.Test;
 

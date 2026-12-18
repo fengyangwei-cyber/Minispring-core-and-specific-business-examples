@@ -24,7 +24,11 @@ MiniSpring 是一个教学范围内的 Java IoC/AOP 框架。项目以显式注�
 mvn clean verify
 ```
 
-该命令从干净状态编译全部模块并运行全部 JUnit 5 测试。当前共有 95 个测试，0 失败、0 错误、0 跳过。
+`minispring-core` 的白盒单元测试按 `U01—U04_被测内容Test` 命名；跨模块验收与业务测试集中在
+`minispring-tests/src/test/java/edu/whu/minispring/tests`，每个测试编号对应一个文件，统一按
+`T01—T18_内容Test`、`E01—E05_内容Test` 命名。
+
+该命令从干净状态编译全部模块并运行全部 JUnit 5 测试。当前共有 89 个测试，0 失败、0 错误、0 跳过。
 
 只运行跨模块测试：
 

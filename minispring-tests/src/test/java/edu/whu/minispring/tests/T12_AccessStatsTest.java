@@ -1,4 +1,4 @@
-package edu.whu.minispring.tests.framework;
+package edu.whu.minispring.tests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;

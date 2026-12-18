@@ -4,7 +4,8 @@ package edu.whu.minispring.library;
  * Simulated third-party SMS component.
  *
  * <p>The public class declaration and pushText signature are part of the frozen contract.
- * The package-private constructor is a test seam for simulating a false result.</p>
+ * The result factory and observation methods support deterministic simulation and
+ * tests without changing the legacy send operation.</p>
  */
 public final class LegacySmsClient {
 
@@ -17,8 +18,13 @@ public final class LegacySmsClient {
         this(true);
     }
 
-    LegacySmsClient(boolean nextResult) {
+    private LegacySmsClient(boolean nextResult) {
         this.nextResult = nextResult;
+    }
+
+    /** Creates a simulated client whose next and subsequent sends return the given result. */
+    public static LegacySmsClient returning(boolean result) {
+        return new LegacySmsClient(result);
     }
 
     public boolean pushText(String phone, String text) {
@@ -32,15 +38,15 @@ public final class LegacySmsClient {
         return nextResult;
     }
 
-    int pushCount() {
+    public int pushCount() {
         return pushCount;
     }
 
-    String lastPhone() {
+    public String lastPhone() {
         return lastPhone;
     }
 
-    String lastText() {
+    public String lastText() {
         return lastText;
     }
 }

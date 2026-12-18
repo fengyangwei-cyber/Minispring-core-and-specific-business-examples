@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-class ScopeTest {
+class U04_ScopeTest {
 
     @Test
     void singletonCreatesOnceAndReturnsSameReference() {
